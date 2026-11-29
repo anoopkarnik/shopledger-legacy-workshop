@@ -1,5 +1,5 @@
 module.exports = {
-  port: process.env.PORT || 3000,
+  port: process.env.PORT || 3005,
 
   // used by /api/admin/export and /api/admin/reset
   adminKey: 'shopledger-admin-2021',
