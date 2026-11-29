@@ -66,6 +66,21 @@ test('invoice applies capped coupon discount to taxable value before matching ch
   assert.equal(result.total, checkout.total);
 });
 
+test('invoice accepts a coupon at the rounded checkout subtotal threshold', () => {
+  const result = invoice.computeInvoiceFigures(order({
+    coupon: 'FLAT50',
+    items: [
+      { name: 'Rice', hsn: '1006', price: 85.35, qty: 3 },
+      { name: 'Butter', hsn: '0405', price: 43.95, qty: 1 }
+    ]
+  }));
+
+  assert.equal(result.subtotal, 300);
+  assert.equal(result.discount, 50);
+  assert.equal(result.tax, 15.06);
+  assert.equal(result.total, 265.06);
+});
+
 test('invoice uses checkout rounding for fractional line tax', () => {
   const result = invoice.computeInvoiceFigures(order({
     items: [{ name: 'Fractional item', gstRate: 5, price: 0.1, qty: 3 }]
